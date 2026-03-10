@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI LAB 2026 - Mi Estado Académico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif-font {
+            font-family: "Crimson Pro", serif;
+        }
+
+        .glass-panel {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nota-final-box {
+            background: #0f172a;
+            color: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 240px;
+        }
+
+        @media (min-width: 768px) {
+            .nota-final-box {
+                padding: 2.5rem;
+            }
+        }
+
+        .score-bar-bg {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            transition: width 1s ease-out, background-color 0.5s;
+            width: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .accent-good {
+            background-color: #10b981 !important;
+        }
+
+        .accent-bad {
+            background-color: #ef4444 !important;
+        }
+
+        .text-good {
+            color: #059669 !important;
+        }
+
+        .text-bad {
+            color: #dc2626 !important;
+        }
+
+        .requirement-card {
+            border-left: 4px solid #0f172a;
+            background: #f8fafc;
+            height: 100%;
+        }
+
+        .dark-premium-card {
+            background: #0f172a;
+            color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .dark-premium-btn {
+            background: #0f172a;
+            color: white;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .dark-premium-btn:hover {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Header con Logos Institucionales -->
+    <header class="bg-white border-b border-slate-200 py-4 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-8">
+                <!-- Logos de ANDI, NODO, EAFIT -->
+                <img src="https://f8e810ebf8.imgdist.com/pub/bfra/m9ib5nl8/c8s/afg/1v7/Logos.png"
+                    alt="Logos Institucionales" class="h-10 object-contain">
+                <div class="w-px h-8 bg-slate-200 hidden md:block"></div>
+                <!-- Logo AI Lab -->
+                <img src="https://f8e810ebf8.imgdist.com/pub/bfra/m9ib5nl8/ahd/tkz/379/descarga%20%282%29.jfif"
+                    alt="Logo AI Lab" class="h-10 object-contain rounded">
+            </div>
+            <div class="text-center md:text-right">
+                <h2 class="text-xl font-black text-slate-900 uppercase tracking-tighter">AI LAB 2026</h2>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Portal de Calificaciones</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-8 md:py-12 px-4 md:px-6 space-y-8">
+
+        <!-- Sección de Ingreso -->
+        <section id="loginSection" class="max-w-md mx-auto animate-fade">
+            <div class="glass-panel p-6 md:p-10 text-center border border-slate-200">
+                <img src="https://f8e810ebf8.imgdist.com/pub/bfra/m9ib5nl8/ahd/tkz/379/descarga%20%282%29.jfif"
+                    alt="AI Lab Logo" class="h-12 mx-auto mb-6 rounded-lg">
+                <h3 class="text-xl md:text-2xl font-bold mb-2">Portal del Estudiante</h3>
+                <p class="text-sm text-slate-500 mb-8">Consulta tu estado final de certificación ingresando tu
+                    documento.</p>
+
+                <form id="searchForm" class="space-y-4">
+                    <input type="text" id="cedulaInput" placeholder="Documento de identidad" required
+                        class="w-full px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 bg-slate-50 text-center text-lg md:text-xl font-bold focus:ring-2 focus:ring-slate-900 outline-none transition-all" />
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3 md:py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 tracking-widest text-sm uppercase">
+                        <span id="btnText">Ver Mi Estado</span>
+                        <div id="btnLoader"
+                            class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin">
+                        </div>
+                    </button>
+                </form>
+                <p id="errorMsg" class="hidden mt-4 text-red-500 text-xs font-bold italic"></p>
+            </div>
+        </section>
+
+        <!-- Dashboard Académico -->
+        <div id="dashboard" class="hidden space-y-6 animate-fade">
+
+            <!-- Tarjeta de Bienvenida -->
+            <div
+                class="glass-panel p-6 md:p-10 flex flex-col md:flex-row justify-between items-center gap-6 border border-slate-200">
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <span
+                        class="bg-slate-900 text-white text-[9px] md:text-[10px] font-black px-3 py-1 rounded mb-3 inline-block tracking-widest">AI
+                        LAB 2026</span>
+                    <h1 id="ui_nombre"
+                        class="serif-font text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight uppercase break-words">
+                        ---</h1>
+                    <div
+                        class="flex items-center justify-center md:justify-start gap-4 mt-2 text-slate-400 font-medium">
+                        <span class="flex items-center gap-1"><i data-lucide="id-card" class="w-4"></i> <span
+                                id="ui_cedula">---</span></span>
+                    </div>
+                </div>
+                <button onclick="location.reload()"
+                    class="flex items-center gap-2 text-[10px] md:text-xs font-bold text-slate-400 hover:text-red-500 uppercase tracking-widest transition-colors">
+                    <i data-lucide="log-out" class="w-4"></i> Cerrar Sesión
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+
+                <!-- Columna Principal de Notas -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-panel p-6 md:p-12 border border-slate-200 relative overflow-hidden">
+
+                        <!-- Fila Superior: 2/3 Requisitos/Cert vs 1/3 Nota Final -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+
+                            <!-- Grupo Requisitos y Certificación (2/3) -->
+                            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Tarjeta Promoción (Título centrado con salto de línea) -->
+                                <div
+                                    class="p-5 md:p-6 requirement-card rounded-2xl border border-slate-100 flex flex-col">
+                                    <div class="w-full text-center mb-4">
+                                        <i data-lucide="arrow-up-right" class="w-4 text-slate-900 mx-auto mb-1"></i>
+                                        <h4
+                                            class="text-sm font-black text-slate-800 uppercase tracking-tight leading-tight">
+                                            PROMOCIÓN <br> ETAPA 3</h4>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mb-4 leading-relaxed">Requisitos mínimos para
+                                        avanzar:</p>
+                                    <ul class="space-y-3 text-[10px] md:text-[11px] font-medium text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check" class="w-3 mt-1 text-slate-900 flex-shrink-0"></i>
+                                            <span>Certificación activa (6 sesiones mín.).</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check" class="w-3 mt-1 text-slate-900 flex-shrink-0"></i>
+                                            <span>Realización del examen de etapa 2.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check" class="w-3 mt-1 text-slate-900 flex-shrink-0"></i>
+                                            <span>Acumulado superior a 3.0.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Tarjeta Certificación -->
+                                <div
+                                    class="p-5 md:p-6 requirement-card rounded-2xl border border-slate-100 flex flex-col">
+                                    <h4 class="text-base font-bold mb-4 flex items-center gap-2 text-slate-800">
+                                        <i data-lucide="award" class="w-5 text-slate-900"></i> Certificación
+                                    </h4>
+                                    <p class="text-[11px] text-slate-500 mb-4 leading-relaxed">Criterios de asistencia:
+                                    </p>
+                                    <div
+                                        class="p-3 bg-white rounded-xl border border-slate-100 flex items-center gap-3 shadow-sm mt-auto mb-auto">
+                                        <i data-lucide="calendar" class="w-5 text-slate-400"></i>
+                                        <span
+                                            class="text-[10px] font-bold text-slate-800 uppercase leading-tight">Mínimo
+                                            6 sesiones sincrónicas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloque Nota Final (1/3) -->
+                            <div class="flex flex-col items-center space-y-6 pt-4 md:pt-0">
+                                <div class="nota-final-box shadow-xl border-b-4 w-full md:w-auto" id="ui_final_border">
+                                    <p
+                                        class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.4em] opacity-50 mb-2 text-center">
+                                        Nota Final</p>
+                                    <span id="ui_nota_final"
+                                        class="text-5xl md:text-6xl font-black tracking-tighter tabular-nums">0.0</span>
+                                    <p
+                                        class="text-[9px] md:text-[10px] font-bold mt-2 opacity-50 text-center uppercase tracking-widest">
+                                        Sobre 5.0</p>
+                                </div>
+                                <div class="text-center">
+                                    <h3 class="text-lg font-bold flex items-center justify-center gap-2 text-slate-800">
+                                        <i data-lucide="calculator" class="w-5 text-slate-300"></i> ¿Cómo va mi nota
+                                        hoy?
+                                    </h3>
+                                    <p class="text-sm text-slate-500 italic mt-1">Suma consolidada.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fila Media: Proyecto y Asistencia -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mt-12">
+                            <div
+                                class="bg-slate-50 p-5 md:p-6 rounded-2xl border border-slate-100 hover:bg-slate-50 transition-colors">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4
+                                            class="font-bold text-sm md:text-base text-slate-800 uppercase tracking-tight">
+                                            Proyecto Técnico</h4>
+                                        <p class="text-[9px] md:text-[10px] text-slate-400 font-semibold uppercase">
+                                            Peso: 50%</p>
+                                    </div>
+                                    <span id="ui_nota_proyecto"
+                                        class="text-2xl md:text-3xl font-black text-slate-900">0.0</span>
+                                </div>
+                                <div class="score-bar-bg mb-2">
+                                    <div id="bar_proyecto" class="score-bar-fill"></div>
+                                </div>
+                                <p id="txt_proyecto"
+                                    class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest">Carga
+                                    académica</p>
+                            </div>
+
+                            <div
+                                class="bg-slate-50 p-5 md:p-6 rounded-2xl border border-slate-100 hover:bg-slate-50 transition-colors">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4
+                                            class="font-bold text-sm md:text-base text-slate-800 uppercase tracking-tight text-nowrap">
+                                            Asistencia Sincrónica</h4>
+                                        <p class="text-[9px] md:text-[10px] text-slate-400 font-semibold uppercase">
+                                            Peso: 30%</p>
+                                    </div>
+                                    <span id="ui_nota_asistencia"
+                                        class="text-2xl md:text-3xl font-black text-slate-900">0.0</span>
+                                </div>
+                                <div class="score-bar-bg mb-2">
+                                    <div id="bar_asistencia" class="score-bar-fill"></div>
+                                </div>
+                                <p id="txt_asistencia"
+                                    class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest italic">
+                                    Consolidado clases</p>
+                            </div>
+                        </div>
+
+                        <!-- Fila Inferior: Examen -->
+                        <div
+                            class="mt-6 md:mt-8 p-5 md:p-6 bg-slate-50 border border-slate-100 rounded-2xl hover:bg-slate-50 transition-colors">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3 md:gap-4">
+                                    <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-100">
+                                        <i data-lucide="check-square" class="w-5 md:w-6 text-slate-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-800 uppercase tracking-tight">Examen</p>
+                                        <p
+                                            class="text-[9px] md:text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+                                            Peso: 20%</p>
+                                    </div>
+                                </div>
+                                <span id="ui_nota_validacion"
+                                    class="text-xl md:text-2xl font-black text-slate-900">0.0</span>
+                            </div>
+                            <div class="score-bar-bg mb-2">
+                                <div id="bar_validacion" class="score-bar-fill"></div>
+                            </div>
+                            <p id="txt_examen"
+                                class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest italic">Nota de
+                                examen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra Lateral de Estados -->
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 border border-slate-200">
+                        <h3
+                            class="text-[10px] md:text-xs font-black text-slate-400 uppercase tracking-widest mb-8 flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4"></i> Estados Actuales
+                        </h3>
+
+                        <div class="space-y-4 md:space-y-6">
+                            <div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+                                <p
+                                    class="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest leading-none">
+                                    Promoción Etapa 3</p>
+                                <span id="ui_estado_promo"
+                                    class="text-[11px] font-black px-4 py-1.5 rounded-lg inline-block uppercase tracking-wider shadow-sm">---</span>
+                            </div>
+                            <div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+                                <p
+                                    class="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest leading-none">
+                                    Certificación Final</p>
+                                <span id="ui_estado_cert"
+                                    class="text-[11px] font-black px-4 py-1.5 rounded-lg inline-block uppercase tracking-wider shadow-sm">---</span>
+                            </div>
+                        </div>
+
+                        <!-- Botón Soporte -->
+                        <div class="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-slate-100 space-y-6">
+                            <a href="https://forms.office.com/r/hPhGi29Mhb" target="_blank"
+                                class="dark-premium-btn w-full gap-3 p-5 text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">
+                                <i data-lucide="help-circle" class="w-4 flex-shrink-0"></i> Solicitudes
+                            </a>
+                            <div class="dark-premium-card p-6 text-center shadow-xl">
+                                <p class="text-[10px] font-black uppercase tracking-[0.4em] mb-2 opacity-70">AI LAB 2026
+                                </p>
+                                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest text-nowrap">
+                                    EAFIT • ANDI • NODO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Configuración de API
+        // Usando el backend local para ocultar los tokens realeshttps://backendresultadosbecaserandi-cee7c7b1dd24.herokuapp.com/
+        //const API_BASE = "http://localhost:3000/api/estudiante";
+        const API_BASE = "https://backendresultadosbecaserandi-cee7c7b1dd24.herokuapp.com/api/estudiante";
+
+        const form = document.getElementById("searchForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const errorMsg = document.getElementById("errorMsg");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const doc = document.getElementById("cedulaInput").value.trim();
+            if (!doc) return;
+
+            errorMsg.classList.add("hidden");
+            submitBtn.disabled = true;
+            document.getElementById("btnText").innerText = "CONSULTANDO...";
+            document.getElementById("btnLoader").classList.remove("hidden");
+
+            try {
+                const url = `${API_BASE}/${doc}`;
+                const response = await fetch(url);
+                const result = await response.json();
+
+                if (result.ok && result.found) {
+                    const data = result.data;
+
+                    document.getElementById("ui_nombre").innerText = data.nombreEstudiante;
+                    document.getElementById("ui_cedula").innerText = `${data.documento}`;
+
+                    const nFinal = parseFloat(data.calificacionFinal || 0);
+                    document.getElementById("ui_nota_final").innerText = nFinal.toFixed(1);
+
+                    const finalBorder = document.getElementById("ui_final_border");
+                    finalBorder.style.borderColor = nFinal > 3 ? "#10b981" : "#ef4444";
+
+                    const applyMetric = (val, textId, barId, labelId = null) => {
+                        const score = parseFloat(val || 0);
+                        const isGood = score > 3;
+                        const txtEl = document.getElementById(textId);
+                        const barEl = document.getElementById(barId);
+
+                        txtEl.innerText = score.toFixed(1);
+                        barEl.style.width = `${(score / 5) * 100}%`;
+
+                        if (isGood) {
+                            barEl.className = "score-bar-fill accent-good";
+                            if (labelId)
+                                document.getElementById(labelId).className = "text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-emerald-600";
+                        } else {
+                            barEl.className = "score-bar-fill accent-bad";
+                            if (labelId)
+                                document.getElementById(labelId).className = "text-[9px] font-black uppercase tracking-widest text-red-600";
+                        }
+                    };
+
+                    applyMetric(data.calificacion, "ui_nota_proyecto", "bar_proyecto", "txt_proyecto");
+                    applyMetric(data.asistencia, "ui_nota_asistencia", "bar_asistencia", "txt_asistencia");
+                    applyMetric(data.validacionConocimiento, "ui_nota_validacion", "bar_validacion", "txt_examen");
+
+                    const updateStatus = (text, elementId) => {
+                        const el = document.getElementById(elementId);
+                        const upper = text.toUpperCase();
+                        const isBad = upper.includes("NO") || upper.includes("PENDIENTE");
+                        el.innerText = text;
+                        el.className = `text-[11px] font-black px-4 py-1.5 rounded-lg inline-block uppercase tracking-wider shadow-sm ${isBad ? "bg-red-50 text-red-600 border border-red-100" : "bg-emerald-50 text-emerald-600 border border-emerald-100"}`;
+                    };
+
+                    updateStatus(data.estadoPromocionEtapa3 || "PENDIENTE", "ui_estado_promo");
+                    updateStatus(data.estadoCertificacion || "PENDIENTE", "ui_estado_cert");
+
+                    document.getElementById("loginSection").classList.add("hidden");
+                    document.getElementById("dashboard").classList.remove("hidden");
+                    lucide.createIcons();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                    throw new Error("El documento ingresado no se encuentra en el sistema.");
+                }
+            } catch (err) {
+                errorMsg.innerText = err.message || "Error al conectar con el servidor académico.";
+                errorMsg.classList.remove('hidden');
+                submitBtn.disabled = false;
+                document.getElementById("btnText").innerText = "VER MI ESTADO";
+                document.getElementById("btnLoader").classList.add("hidden");
+            }
+        });
+    </script>
+</body>
+
+</html>
